@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: jay-bhole-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./jaybhole.db   # replace with Render PostgreSQL URL for production
+      - key: ALLOWED_ORIGINS
+        value: https://your-frontend.vercel.app   # replace with your Vercel URL after deploying
